@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Teori Dasar Digital & Gerbang Logika</title>
+    <!-- Tailwind CSS untuk Styling Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- HEADER UTAMA -->
+    <header class="bg-slate-800 border-b border-slate-700 shadow-lg px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-1 bg-blue-500 text-xs font-semibold rounded text-white tracking-wider uppercase">Fisika Kelas XII</span>
+                    <span class="px-2 py-1 bg-purple-500 text-xs font-semibold rounded text-white tracking-wider uppercase">Semester II</span>
+                </div>
+                <h1 class="text-xl md:text-2xl font-extrabold text-white mt-1">
+                    MEDIA PEMBELAJARAN INTERAKTIF: TEORI DASAR DIGITAL
+                </h1>
+                <p class="text-xs md:text-sm text-slate-400">
+                    Submateri: Prinsip Gerbang Logika (Analogi Rangkaian Listrik Gerbang "AND")
+                </p>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-3 text-right text-xs md:text-sm shadow-inner self-stretch md:self-auto">
+                <div class="font-semibold text-blue-400">Penyusun:</div>
+                <div class="font-bold text-slate-200">Wiji Susilowati, S.Si., M.Pd.</div>
+                <div class="text-slate-400 text-xs">SMAN 2 Skanto - Kabupaten Keerom, Papua</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA (Rasio Aspek Mendekati 16:9 pada Layar Besar) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- SEBELAH KIRI (FITUR PEMBELAJARAN & EVALUASI - 5 KOLOM) -->
+        <section class="lg:col-span-5 flex flex-col bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-xl min-h-[500px]">
+            <!-- Navigasi Tab Kiri -->
+            <div class="flex border-b border-slate-700 pb-3 mb-4 gap-2 overflow-x-auto">
+                <button onclick="switchTab('cp-tp')" id="btn-cp-tp" class="tab-btn px-4 py-2 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 bg-blue-600 text-white">
+                    CP & TP
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn px-4 py-2 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-700">
+                    Materi
+                </button>
+                <button onclick="switchTab('soal')" id="btn-soal" class="tab-btn px-4 py-2 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-700">
+                    10 Soal Evaluasi
+                </button>
+            </div>
+
+            <!-- ISI TAB 1: CP & TP -->
+            <div id="tab-cp-tp" class="tab-content flex-grow flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/50">
+                        <h3 class="text-blue-400 font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                            Capaian Pembelajaran (CP)
+                        </h3>
+                        <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                            Peserta didik mampu memahami teori dasar digital dan penggunaannya dalam kehidupan sehari-hari, serta memiliki kecakapan memecahkan masalah sistem digital sederhana menggunakan logika dasar.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/50">
+                        <h3 class="text-purple-400 font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Tujuan Pembelajaran (TP)
+                        </h3>
+                        <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                            Peserta didik dapat mengintegrasikan kemampuan beranalogi pada gerbang logika tipe <span class="font-bold text-yellow-400">'AND'</span>, 'OR', 'NOR', dan 'NAND' melalui simulasi rangkaian sakelar listrik fisik secara interaktif.
+                        </p>
+                    </div>
+
+                    <div class="bg-blue-950/40 p-4 rounded-xl border border-blue-900/40 text-xs text-blue-200">
+                        <span class="font-semibold block mb-1">💡 Petunjuk Pembelajaran:</span>
+                        Gunakan tombol di sisi kanan layar untuk memodifikasi posisi Sakelar A dan B pada simulasi 3D, amati perubahan nyala bohlam, lalu isilah tabel kebenaran untuk menguji hipotesis Anda.
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-slate-700 flex justify-end">
+                    <button onclick="switchTab('materi')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg text-xs md:text-sm transition-all duration-150">
+                        Lanjut ke Materi &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- ISI TAB 2: MATERI -->
+            <div id="tab-materi" class="tab-content hidden flex-grow flex flex-col justify-between">
+                <div class="space-y-4 max-h-[380px] overflow-y-auto pr-2">
+                    <h3 class="text-yellow-400 font-bold text-base">Analogi Gerbang Logika AND</h3>
+                    <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                        Gerbang logika <strong>AND</strong> dapat dianalogikan dengan sebuah sistem sirkuit listrik yang memiliki <strong>dua sakelar terhubung secara Seri</strong> (berurutan) ke beban berupa lampu dan sumber baterai.
+                    </p>
+
+                    <!-- Ilustrasi Tabel Kebenaran Kecil -->
+                    <div class="bg-slate-900 rounded-xl p-3 border border-slate-700">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">Tabel Kebenaran Gerbang AND:</span>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <thead>
+                                <tr class="bg-slate-800 text-slate-300 border-b border-slate-700">
+                                    <th class="py-1.5 px-2">Sakelar A (Input A)</th>
+                                    <th class="py-1.5 px-2">Sakelar B (Input B)</th>
+                                    <th class="py-1.5 px-2">Bohlam (Output Y)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300 divide-y divide-slate-800">
+                                <tr>
+                                    <td class="py-1">0 (Terbuka)</td>
+                                    <td class="py-1">0 (Terbuka)</td>
+                                    <td class="py-1 text-red-400 font-bold">0 (Padam)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1">0 (Terbuka)</td>
+                                    <td class="py-1">1 (Tertutup)</td>
+                                    <td class="py-1 text-red-400 font-bold">0 (Padam)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1">1 (Tertutup)</td>
+                                    <td class="py-1">0 (Terbuka)</td>
+                                    <td class="py-1 text-red-400 font-bold">0 (Padam)</td>
+                                </tr>
+                                <tr class="bg-blue-950/50">
+                                    <td class="py-1 font-semibold">1 (Tertutup)</td>
+                                    <td class="py-1 font-semibold">1 (Tertutup)</td>
+                                    <td class="py-1 text-green-400 font-bold">1 (Menyala)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                        Sifat rangkaian seri menuntut <strong>kedua sakelar ditutup bersamaan</strong> agar arus dapat mengalir dari kutub positif baterai menuju bohlam lampu dan kembali ke kutub negatif. Jika salah satu saja terbuka, aliran elektron terputus total.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-700 flex justify-between">
+                    <button onclick="switchTab('cp-tp')" class="text-slate-400 hover:text-white font-bold py-2 px-3 text-xs md:text-sm">
+                        &larr; Kembali
+                    </button>
+                    <button onclick="switchTab('soal')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg text-xs md:text-sm transition-all duration-150">
+                        Uji Pemahaman (Soal) &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- ISI TAB 3: 10 SOAL EVALUASI -->
+            <div id="tab-soal" class="tab-content hidden flex-grow flex flex-col justify-between">
+                <!-- Tampilan Soal Aktif -->
+                <div id="quiz-container">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="question-number" class="text-xs font-bold text-blue-400 uppercase tracking-widest">Soal 1 dari 10</span>
+                        <span id="score-counter" class="text-xs text-slate-400">Skor: <strong class="text-slate-200">0</strong></span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-950 h-2 rounded-full mb-4 overflow-hidden border border-slate-800">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-700 mb-4 min-h-[70px]">
+                        <p id="question-text" class="text-xs md:text-sm font-semibold text-slate-200 leading-relaxed">
+                            Loading pertanyaan...
+                        </p>
+                    </div>
+
+                    <!-- Pilihan Jawaban (A-E) -->
+                    <div id="options-container" class="space-y-2">
+                        <!-- Opsi akan digenerate otomatis menggunakan JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tampilan Hasil Akhir Quiz -->
+                <div id="quiz-result" class="hidden flex-col items-center justify-center text-center py-6 space-y-4">
+                    <div class="w-20 h-20 bg-blue-950/50 border border-blue-500/30 rounded-full flex items-center justify-center text-blue-400 shadow-inner">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Evaluasi Selesai!</h4>
+                        <p class="text-xs text-slate-400 mt-1">Anda telah menyelesaikan kuis dasar gerbang logika.</p>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-700 rounded-xl py-3 px-6 text-center">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider">Skor Akhir Anda</span>
+                        <span id="final-score" class="text-3xl font-black text-yellow-400">100 / 100</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-5 rounded-lg text-xs md:text-sm transition-all duration-150">
+                        Ulangi Evaluasi
+                    </button>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700 flex justify-between items-center mt-4">
+                    <button id="btn-prev-quiz" onclick="prevQuestion()" class="text-slate-400 hover:text-white font-bold text-xs md:text-sm disabled:opacity-30" disabled>
+                        &larr; Soal Sebelumnya
+                    </button>
+                    <span id="quiz-badge" class="text-[10px] bg-slate-900 text-slate-400 px-2.5 py-1 rounded-full border border-slate-700">Wajib Diisi</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEBELAH KANAN (SIMULASI 3D AR & INTEGRASI ASSEMBLR - 7 KOLOM) -->
+        <section class="lg:col-span-7 flex flex-col bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-xl">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-700 pb-3 mb-4 gap-2">
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-green-400 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+                        Simulasi Interaktif Rangkaian 3D / AR
+                    </h2>
+                    <p class="text-[11px] text-slate-400">
+                        Integrasi Iframe Edukasi - Platform Assemblr World
+                    </p>
+                </div>
+                <!-- Pengaturan Link Embed dinamis untuk Guru -->
+                <div class="flex items-center gap-2 self-stretch md:self-auto">
+                    <input type="text" id="assemblr-url-input" 
+                           placeholder="Tempel tautan Assemblr Player..." 
+                           class="bg-slate-900 text-xs border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:border-blue-500 flex-grow md:w-60"
+                           value="https://player.assemblrworld.com/link/-AXJrZYZ5rmVbUJTUSZu">
+                    <button onclick="updateIframe()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all">
+                        Hubungkan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Frame Kontainer Assemblr/Simulasi -->
+            <div class="relative flex-grow bg-slate-950 rounded-xl overflow-hidden border border-slate-700 flex flex-col items-center justify-center min-h-[350px]">
+                
+                <!-- Iframe Loader -->
+                <iframe id="assemblr-iframe" 
+                        src="https://player.assemblrworld.com/link/-AXJrZYZ5rmVbUJTUSZu" 
+                        class="w-full h-full border-none absolute inset-0 z-10 hidden" 
+                        allow="xr-spatial-tracking; autoplay; camera"
+                        onload="onIframeLoaded()">
+                </iframe>
+
+                <!-- Loading / Fallback Screen jika URL Belum Valid -->
+                <div id="iframe-fallback" class="p-6 text-center max-w-md z-0 flex flex-col items-center space-y-4">
+                    <div class="p-4 bg-slate-900/90 rounded-full border border-slate-700 text-slate-400 animate-pulse">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-200">Sedang Memuat Simulasi 3D...</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Jika simulasi 3D Anda tidak kunjung muncul, klik tombol <strong>"Hubungkan"</strong> di kanan atas atau pastikan tautan Assemblr Player Anda sudah berformat <code>player.assemblrworld.com/link/[ID_PROYEK]</code>.
+                        </p>
+                    </div>
+                    <div class="text-[10px] text-yellow-400/80 bg-yellow-950/30 border border-yellow-800/30 px-3 py-1.5 rounded-lg">
+                        Mendukung navigasi 3D Orbital (Geser Kursor) dan cubit/scroll untuk Zoom.
+                    </div>
+                </div>
+
+                <!-- Tanda Sukses Iframe Terhubung -->
+                <div id="iframe-badge" class="absolute top-3 left-3 bg-slate-900/90 border border-slate-700 text-slate-200 px-3 py-1 rounded-full text-[10px] z-20 flex items-center gap-1.5 shadow-md hidden">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                    Iframe Terkoneksi
+                </div>
+            </div>
+
+            <!-- Petunjuk Pengoperasian Cepat -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-slate-900/50 border border-slate-800 p-2.5 rounded-lg text-center">
+                    <span class="text-blue-400 font-bold text-xs block">LANGKAH 1:</span>
+                    <span class="text-[10px] text-slate-400">Putar & periksa rangkaian seri 3D di layar simulator</span>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800 p-2.5 rounded-lg text-center">
+                    <span class="text-blue-400 font-bold text-xs block">LANGKAH 2:</span>
+                    <span class="text-[10px] text-slate-400">Klik sakelar A dan B di Assemblr untuk memicu nyala lampu</span>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800 p-2.5 rounded-lg text-center">
+                    <span class="text-blue-400 font-bold text-xs block">LANGKAH 3:</span>
+                    <span class="text-[10px] text-slate-400">Selesaikan kuis evaluasi 10 soal di panel kiri</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER UTAMA (Hak Cipta & Info Sekolah) -->
+    <footer class="bg-slate-950 border-t border-slate-800 px-6 py-4 mt-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 text-center sm:text-left">
+            <div>
+                <p>&copy; 2026 Media Pembelajaran Modular Direktorat SMA. All Rights Reserved.</p>
+                <p class="mt-0.5 text-slate-600">Dikembangkan khusus untuk pengayaan blog <span class="text-blue-500/80 font-semibold hover:underline cursor-pointer">fisikahebat62.blogspot.com</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded text-[10px] text-slate-400">
+                    Target Kelas: XI & XII (Sistem Digital)
+                </span>
+                <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded text-[10px] text-slate-400">
+                    Standar Kurasi: Lulus / Layak
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT: LOGIKA QUIZ, NAVIGASI TAB, DAN EMBED ASSEMBLR -->
+    <script>
+        // --- 1. DEKLARASI DATA 10 SOAL EVALUASI GERBANG LOGIKA ---
+        const listSoal = [
+            {
+                pertanyaan: "Gerbang logika manakah yang menghasilkan output '1' (HIGH) HANYA jika semua inputnya bernilai '1' (HIGH)?",
+                pilihan: [
+                    "A. Gerbang OR",
+                    "B. Gerbang AND",
+                    "C. Gerbang NOT",
+                    "D. Gerbang NAND",
+                    "E. Gerbang NOR"
+                ],
+                jawabanBenar: 1 // Indeks B
+            },
+            {
+                pertanyaan: "Rangkaian listrik dengan dua buah sakelar yang dirangkai secara seri/berurutan mewakili prinsip operasi gerbang logika tipe apa?",
+                pilihan: [
+                    "A. OR",
+                    "B. NAND",
+                    "C. NOR",
+                    "D. AND",
+                    "E. XOR"
+                ],
+                jawabanBenar: 3 // Indeks D
+            },
+            {
+                pertanyaan: "Jika Sakelar A dalam keadaan tertutup (1) dan Sakelar B terbuka (0) pada rangkaian analogi AND, bagaimana kondisi beban lampu?",
+                pilihan: [
+                    "A. Lampu menyala sangat terang",
+                    "B. Lampu menyala redup",
+                    "C. Lampu berkedip-kedip",
+                    "D. Lampu meledak",
+                    "E. Lampu padam (mati)"
+                ],
+                jawabanBenar: 4 // Indeks E
+            },
+            {
+                pertanyaan: "Bila Output dari Gerbang AND dihubungkan dengan Gerbang NOT, maka gabungan ini akan membentuk gerbang logika baru berupa...",
+                pilihan: [
+                    "A. Gerbang OR",
+                    "B. Gerbang NOR",
+                    "C. Gerbang NAND",
+                    "D. Gerbang XOR",
+                    "E. Gerbang XNOR"
+                ],
+                jawabanBenar: 2 // Indeks C
+            },
+            {
+                pertanyaan: "Manakah di bawah ini yang merupakan representasi persamaan Boolean yang benar untuk gerbang logika AND?",
+                pilihan: [
+                    "A. Y = A + B",
+                    "B. Y = A . B",
+                    "C. Y = A'",
+                    "D. Y = (A + B)'",
+                    "E. Y = (A . B)'"
+                ],
+                jawabanBenar: 1 // Indeks B
+            },
+            {
+                pertanyaan: "Dalam sistem digital biner, simbol logika '0' (LOW) untuk sakelar dan lampu berturut-turut dianalogikan dengan kondisi...",
+                pilihan: [
+                    "A. Sakelar tertutup dan lampu mati",
+                    "B. Sakelar terbuka dan lampu mati",
+                    "C. Sakelar terbuka dan lampu menyala",
+                    "D. Sakelar tertutup dan lampu menyala",
+                    "E. Sakelar rusak dan lampu korsleting"
+                ],
+                jawabanBenar: 1 // Indeks B
+            },
+            {
+                pertanyaan: "Berapakah jumlah kombinasi baris input yang terdapat pada tabel kebenaran sebuah gerbang logika dengan 2 input variabel?",
+                pilihan: [
+                    "A. 2 kombinasi",
+                    "B. 4 kombinasi",
+                    "C. 6 kombinasi",
+                    "D. 8 kombinasi",
+                    "E. 16 kombinasi"
+                ],
+                jawabanBenar: 1 // Indeks B
+            },
+            {
+                pertanyaan: "Jika gerbang NAND memiliki input A = 1 dan B = 1, maka output yang dihasilkan bernilai...",
+                pilihan: [
+                    "A. 0 (LOW)",
+                    "B. 1 (HIGH)",
+                    "C. -1",
+                    "D. Fluktuatif",
+                    "E. Tidak terdefinisi"
+                ],
+                jawabanBenar: 0 // Indeks A
+            },
+            {
+                pertanyaan: "Gerbang logika yang bertugas membalikkan nilai input (apabila input 1 menghasilkan output 0, dan sebaliknya) disebut...",
+                pilihan: [
+                    "A. AND",
+                    "B. OR",
+                    "C. NOT",
+                    "D. NAND",
+                    "E. NOR"
+                ],
+                jawabanBenar: 2 // Indeks C
+            },
+            {
+                pertanyaan: "Di kehidupan sehari-hari, sistem alarm kebakaran otomatis yang hanya aktif jika sensor asap DAN sensor suhu tinggi mendeteksi bahaya secara bersamaan merupakan aplikasi dari gerbang...",
+                pilihan: [
+                    "A. OR",
+                    "B. NAND",
+                    "C. NOR",
+                    "D. XOR",
+                    "E. AND"
+                ],
+                jawabanBenar: 4 // Indeks E
+            }
+        ];
+
+        let indexSoalAktif = 0;
+        let kumpulanJawabanSiswa = Array(listSoal.length).fill(null);
+
+        // --- 2. LOGIKA NAVIGASI TAB ---
+        function switchTab(tabId) {
+            // Sembunyikan semua tab content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Tampilkan tab target
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Set styling button aktif & nonaktif
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-700";
+            });
+            document.getElementById(`btn-${tabId}`).className = "tab-btn px-4 py-2 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 bg-blue-600 text-white";
+        }
+
+        // --- 3. LOGIKA DRAFT KUIS / EVALUASI ---
+        function loadSoal() {
+            if (indexSoalAktif >= listSoal.length) {
+                tampilkanHasilKuis();
+                return;
+            }
+
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+
+            const dataSoal = listSoal[indexSoalAktif];
+            document.getElementById('question-number').innerText = `Soal ${indexSoalAktif + 1} dari ${listSoal.length}`;
+            document.getElementById('question-text').innerText = dataSoal.pertanyaan;
+
+            // Hitung persentase progress bar
+            const persenProgress = ((indexSoalAktif + 1) / listSoal.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${persenProgress}%`;
+
+            // Render Pilihan Jawaban
+            const containerOpsi = document.getElementById('options-container');
+            containerOpsi.innerHTML = '';
+
+            dataSoal.pilihan.forEach((pilihanTeks, indexOption) => {
+                const isSelected = kumpulanJawabanSiswa[indexSoalAktif] === indexOption;
+                const buttonOption = document.createElement('button');
+                buttonOption.type = 'button';
+                buttonOption.onclick = () => pilihJawaban(indexOption);
+                
+                // Set style opsional jika sudah terpilih sebelumnya
+                let classStyle = "w-full text-left p-3 text-xs md:text-sm rounded-xl border transition-all duration-150 flex items-center justify-between ";
+                if (isSelected) {
+                    classStyle += "bg-blue-600/20 border-blue-500 text-blue-200 font-medium shadow-inner shadow-blue-500/10";
+                } else {
+                    classStyle += "bg-slate-900 hover:bg-slate-800/80 border-slate-700 text-slate-300 hover:border-slate-600";
+                }
+
+                buttonOption.className = classStyle;
+                buttonOption.innerHTML = `
+                    <span>${pilihanTeks}</span>
+                    ${isSelected ? `
+                    <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>` : ''}
+                `;
+                containerOpsi.appendChild(buttonOption);
+            });
+
+            // Update navigasi tombol bawah
+            document.getElementById('btn-prev-quiz').disabled = indexSoalAktif === 0;
+            updateSkorSementara();
+        }
+
+        function pilihJawaban(indexOption) {
+            kumpulanJawabanSiswa[indexSoalAktif] = indexOption;
+            loadSoal(); // re-render opsi terpilih
+
+            // Beri jeda 300ms agar siswa melihat efek highlight, lalu otomatis ke soal berikutnya
+            setTimeout(() => {
+                if (indexSoalAktif < listSoal.length - 1) {
+                    indexSoalAktif++;
+                    loadSoal();
+                } else {
+                    tampilkanHasilKuis();
+                }
+            }, 300);
+        }
+
+        function prevQuestion() {
+            if (indexSoalAktif > 0) {
+                indexSoalAktif--;
+                loadSoal();
+            }
+        }
+
+        function updateSkorSementara() {
+            let totalBenar = 0;
+            kumpulanJawabanSiswa.forEach((jawaban, idx) => {
+                if (jawaban === listSoal[idx].jawabanBenar) {
+                    totalBenar++;
+                }
+            });
+            const skor = Math.round((totalBenar / listSoal.length) * 100);
+            document.getElementById('score-counter').innerHTML = `Skor: <strong class="text-blue-400">${skor}</strong>`;
+        }
+
+        function tampilkanHasilKuis() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            let totalBenar = 0;
+            kumpulanJawabanSiswa.forEach((jawaban, idx) => {
+                if (jawaban === listSoal[idx].jawabanBenar) {
+                    totalBenar++;
+                }
+            });
+            const skorAkhir = Math.round((totalBenar / listSoal.length) * 100);
+            document.getElementById('final-score').innerText = `${skorAkhir} / 100`;
+            
+            // Tambah badge hasil kelulusan evaluasi siswa
+            const badge = document.getElementById('quiz-badge');
+            if (skorAkhir >= 75) {
+                badge.innerText = "LULUS KKM";
+                badge.className = "text-[10px] bg-green-950 text-green-400 px-2.5 py-1 rounded-full border border-green-800";
+            } else {
+                badge.innerText = "BUTUH REMEDIAL";
+                badge.className = "text-[10px] bg-red-950 text-red-400 px-2.5 py-1 rounded-full border border-red-800";
+            }
+        }
+
+        function resetQuiz() {
+            indexSoalAktif = 0;
+            kumpulanJawabanSiswa = Array(listSoal.length).fill(null);
+            document.getElementById('quiz-badge').innerText = "Wajib Diisi";
+            document.getElementById('quiz-badge').className = "text-[10px] bg-slate-900 text-slate-400 px-2.5 py-1 rounded-full border border-slate-700";
+            loadSoal();
+        }
+
+        // --- 4. INTEGRASI LINK DAN EMBED ASSEMBLR ---
+        function updateIframe() {
+            const inputVal = document.getElementById('assemblr-url-input').value.trim();
+            const iframe = document.getElementById('assemblr-iframe');
+            const fallback = document.getElementById('iframe-fallback');
+            const badge = document.getElementById('iframe-badge');
+
+            if (!inputVal) {
+                fallback.classList.remove('hidden');
+                iframe.classList.add('hidden');
+                badge.classList.add('hidden');
+                return;
+            }
+
+            // Aturan Konversi Link Editor ke Player URL yang siap di-embed:
+            // Editor Link: https://editor.assemblrworld.com/Editor/-AXJrZYZ5rmVbUJTUSZu?sourceDomain=...
+            // Player Link: https://player.assemblrworld.com/link/-AXJrZYZ5rmVbUJTUSZu
+            let rawId = "";
+            if (inputVal.includes("Editor/")) {
+                const targetPart = inputVal.split("Editor/")[1];
+                rawId = targetPart.split("?")[0];
+            } else if (inputVal.includes("link/")) {
+                const targetPart = inputVal.split("link/")[1];
+                rawId = targetPart.split("?")[0];
+            } else {
+                rawId = inputVal; // Jika pengguna langsung mengetikkan ID proyeknya
+            }
+
+            const cleanPlayerUrl = `https://player.assemblrworld.com/link/${rawId}`;
+            
+            // Update Iframe src
+            fallback.classList.remove('hidden');
+            iframe.classList.add('hidden');
+            badge.classList.add('hidden');
+            
+            iframe.src = cleanPlayerUrl;
+        }
+
+        function onIframeLoaded() {
+            const iframe = document.getElementById('assemblr-iframe');
+            const fallback = document.getElementById('iframe-fallback');
+            const badge = document.getElementById('iframe-badge');
+
+            // Cek jika iframe memiliki src yang valid
+            if (iframe.src && !iframe.src.endsWith('#') && iframe.src !== window.location.href) {
+                iframe.classList.remove('hidden');
+                fallback.classList.add('hidden');
+                badge.classList.remove('hidden');
+            }
+        }
+
+        // --- 5. INITIAL RUN ---
+        window.onload = function() {
+            loadSoal();
+            // Inisialisasi iframe pertama kali
+            updateIframe();
+        };
+    </script>
+</body>
+</html>
